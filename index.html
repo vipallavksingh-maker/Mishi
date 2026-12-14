@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mishi</title>
+<meta name="description" content="Mishi is an AI assistant with a 3D robot mascot that follows your cursor and scroll.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<header class="top">
+  <a class="brand" href="#top" aria-label="Mishi home">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="3" width="28" height="26" rx="10" fill="#f6f1e8" stroke="currentColor" stroke-width="2"/><rect x="7" y="9" width="18" height="12" rx="5" fill="#06201f"/><ellipse cx="12.5" cy="15" rx="2" ry="3" fill="#7dffd4"/><ellipse cx="19.5" cy="15" rx="2" ry="3" fill="#7dffd4"/></svg>
+    mishi
+  </a>
+  <nav class="links" aria-label="Sections">
+    <a href="#meet">Meet Mishi</a>
+    <a href="#how">How it thinks</a>
+  </nav>
+  <button class="btn" type="button" data-ask>Ask Mishi
+    <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 11 3M5 3h6v6"/></svg>
+  </button>
+</header>
+
+<main id="top">
+  <section class="scene s1" aria-labelledby="h-hero">
+    <div class="in"><div class="copy">
+      <div class="eyebrow">Mishi · your pocket-sized AI assistant</div>
+      <h1 id="h-hero">Ask once.<br>Mishi does the rest.</h1>
+      <p class="lede">Type a question and watch Mishi think, search and write back, all in one calm place.</p>
+      <div class="bar" id="bar"><form id="form" autocomplete="off">
+        <svg class="spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9L12 2zm7 11 .9 2.6 2.6.9-2.6.9L19 20l-.9-2.6-2.6-.9 2.6-.9L19 13z"/></svg>
+        <input id="q" type="text" name="q" maxlength="240" placeholder="Ask Mishi anything" aria-label="Ask Mishi anything" enterkeyhint="search">
+        <button class="go" type="submit" aria-label="Send question"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+      </form></div>
+      <div class="chips" id="chips">
+        <button class="chip" type="button">Say hello</button>
+        <button class="chip" type="button">What time is it?</button>
+        <button class="chip" type="button">Explain black holes simply</button>
+        <button class="chip" type="button">Plan a 2-day trip to Jaipur</button>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="scene s2" id="meet" aria-labelledby="h-meet">
+    <div class="in"><div class="copy">
+      <div class="eyebrow">A closer look</div>
+      <h2 id="h-meet">Small head.<br>Big thinking.</h2>
+      <p class="lede">Mishi follows your cursor, blinks, waves and leans in while you type. Nudge it with a click, or drag to spin it around.</p>
+      <div class="hint">Click Mishi to say hi · drag to spin</div>
+    </div></div>
+  </section>
+
+  <section class="scene s3" id="how" aria-labelledby="h-how">
+    <div class="in"><div class="copy">
+      <div class="eyebrow">What happens after you press enter</div>
+      <h2 id="h-how">Four calm steps from question to answer.</h2>
+      <ol class="steps">
+        <li><span class="n">STEP 1</span><h3>Thinking</h3><p>Mishi reads your question and works out what you actually need.</p></li>
+        <li><span class="n">STEP 2</span><h3>Searching</h3><p>It gathers what it knows that is relevant to the question.</p></li>
+        <li><span class="n">STEP 3</span><h3>Analyzing</h3><p>The pieces are weighed and checked against each other.</p></li>
+        <li><span class="n">STEP 4</span><h3>Composing</h3><p>The answer is written in a few clear sentences, then handed over.</p></li>
+      </ol>
+    </div></div>
+  </section>
+
+  <section class="scene s4" aria-labelledby="h-end">
+    <div class="top-row"><div class="copy">
+      <div class="eyebrow">Ready when you are</div>
+      <h2 id="h-end">One question away.</h2>
+      <div><button class="btn" type="button" data-ask>Ask Mishi
+        <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 11 3M5 3h6v6"/></svg></button></div>
+    </div></div>
+    <div>
+      <div class="wordmark" aria-hidden="true">mishi</div>
+      <small>Mishi AI assistant · made with care</small>
+    </div>
+  </section>
+</main>
+
+<div class="stage" id="stage"></div>
+<div class="status" id="status" role="status" aria-live="polite"><span class="word" id="word">Thinking</span><span class="dots" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span></div>
+
+<div class="answer" id="answer" role="dialog" aria-label="Mishi's answer" hidden>
+  <div class="a-top"><div class="a-q" id="aq"></div><button class="x" id="ax" type="button" aria-label="Close answer">&times;</button></div>
+  <p class="a-body" id="ab"></p>
+  <div class="a-foot"><span class="src" id="asrc"></span>
+    <div class="acts"><button class="btn" id="acopy" type="button">Copy</button><button class="btn" id="aagain" type="button">Ask another</button></div></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
